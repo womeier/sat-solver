@@ -7,7 +7,7 @@ extracted to and verified in Lean 4 with [hax](https://github.com/hacspec/hax).
 | --- | --- | --- | --- |
 | `sat_naive` | backtracking search over `Expr` | returns a model | [`SatNaive.lean`](proofs/lean/SatSolver/Verification/SatNaive.lean) |
 | `sat_dpll` | DPLL on the CNF: unit propagation plus splitting | returns a model | [`SatDpll.lean`](proofs/lean/SatSolver/Verification/SatDpll.lean) |
-| `sat_cdcl` | DPLL plus conflict-driven clause learning, with a third answer — `SatResult::Unknown`, given when one of its three finite resources runs out | never answers `Unsat` for a satisfiable formula | [`SatCdcl.lean`](proofs/lean/SatSolver/Verification/SatCdcl.lean) |
+| `sat_cdcl` | DPLL plus conflict-driven clause learning | never answers `Unsat` for a satisfiable formula — a model, or `Unknown` when a finite resource runs out | [`SatCdcl.lean`](proofs/lean/SatSolver/Verification/SatCdcl.lean) |
 
 The specification is soundness and completeness for all three solvers;
 [`ProofObligations.lean`](proofs/lean/SatSolver/Verification/ProofObligations.lean) is where the three files above are
@@ -28,25 +28,6 @@ per-theorem claims are checked.
 - `just satlib-fetch uf100-430 …` adds the larger ones, up to 250 variables.
 - `just satlib-scaling` re-measures the ladder, writes [`docs/scaling.csv`](docs/scaling.csv) and redraws
   both SVGs from it with [`docs/make_scaling_svg.py`](docs/make_scaling_svg.py) (stdlib only).
-
-
-## Command line
-
-```
-cargo run --release -- FILE.cnf          # or DIMACS on stdin
-```
-
-Reads DIMACS CNF, prints `s SATISFIABLE` / `s UNSATISFIABLE` / `s UNKNOWN` with a `v` line
-on success, and exits 10 / 20 / 0 as the SAT competitions do. The formula goes to
-`solve_cnf` as the `Cnf` the parser built, not as an `Expr` re-encoded back to CNF, so the
-answers are inside the hypothesis-free theorems above. A returned model is checked against
-the formula before it is printed — the solver is verified, the I/O around it is not.
-
-`--no-limit-checks` skips the clause-length pre-pass. **It voids the verified guarantee
-for that run**, and it is not a performance feature: the pre-pass measured within noise of
-zero on every SATLIB set (+0.4% on uf20-91, where a whole solve is 24 µs, and negative on
-the larger ones). It exists because the choice belongs to whoever is running the solver,
-not because there is a reason to make it.
 
 Known limits and planned work live in [`TODO.md`](TODO.md), and the proof effort's
 own log in [`PLAN.md`](PLAN.md). Both are agent-generated; each says so at the top.

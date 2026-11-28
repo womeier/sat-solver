@@ -11,6 +11,12 @@
 //! the `Expr` entry point inherits the naive transformation's worst-case blowup
 //! bound. Parsing straight to `Cnf` is what puts this program's answers inside
 //! the verified statement.
+//!
+//! `--no-limit-checks` is not a performance feature. The clause-length pre-pass
+//! it skips measured within noise of zero on every SATLIB set: +0.4% on uf20-91,
+//! where a whole solve is 24 us, and negative on the larger ones. The flag
+//! exists because the choice belongs to whoever is running the solver, not
+//! because there is a reason to make it.
 
 use sat_solver::cnf::{Cnf, eval_cnf};
 use sat_solver::dimacs::parse_dimacs_cnf;
@@ -29,8 +35,8 @@ usage: sat-solver [--no-limit-checks] [FILE]
                       VERIFIED GUARANTEE: conflict analysis counts a clause's
                       literals in an i32, and the check is what rules out the
                       overflow. Nothing short of a two-billion-literal clause
-                      triggers it, and skipping the check saves one pass over
-                      the input.
+                      triggers it, and the check it skips costs no measurable
+                      time.
 
   Exit status: 10 satisfiable, 20 unsatisfiable, 0 undecided, 1 error.
 ";
