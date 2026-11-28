@@ -29,5 +29,9 @@ per-theorem claims are checked.
 - `just satlib-scaling` re-measures the ladder, writes [`docs/scaling.csv`](docs/scaling.csv) and redraws
   both SVGs from it with [`docs/make_scaling_svg.py`](docs/make_scaling_svg.py) (stdlib only).
 
+
+## Todos
+
+The CDCL correctness statement is unsatisfying.
 Known limits and planned work live in [`TODO.md`](TODO.md), and the proof effort's
-own log in [`PLAN.md`](PLAN.md). Both are agent-generated; each says so at the top.
+own log in [`PLAN.md`](PLAN.md). Both files are agent-generated.
