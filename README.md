@@ -7,7 +7,7 @@ extracted to and verified in Lean 4 with [hax](https://github.com/hacspec/hax).
 | --- | --- | --- | --- |
 | `sat_naive` | backtracking search over `Expr` | returns a model | [`SatNaive.lean`](proofs/lean/SatSolver/Verification/SatNaive.lean) |
 | `sat_dpll` | DPLL on the CNF: unit propagation plus splitting | returns a model | [`SatDpll.lean`](proofs/lean/SatSolver/Verification/SatDpll.lean) |
-| `sat_cdcl` | DPLL plus conflict-driven clause learning | never answers `Unsat` for a satisfiable formula — a model, or `Unknown` when a finite resource runs out | [`SatCdcl.lean`](proofs/lean/SatSolver/Verification/SatCdcl.lean) |
+| `sat_cdcl` | DPLL plus conflict-driven clause learning | for a satisfiable formula returns a model or `Unknown`, but not `Unsat` | [`SatCdcl.lean`](proofs/lean/SatSolver/Verification/SatCdcl.lean) |
 
 The specification is soundness and completeness for all three solvers;
 [`ProofObligations.lean`](proofs/lean/SatSolver/Verification/ProofObligations.lean) is where the three files above are
