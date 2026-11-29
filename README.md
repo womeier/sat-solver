@@ -1,7 +1,7 @@
 # sat-solver
 
 Implementation of various SAT solving algorithms in Rust,
-extracted to and verified in Lean 4 with [hax](https://github.com/hacspec/hax).
+imported into and verified in Lean 4 with [hax](https://github.com/hacspec/hax).
 
 | Solver | Algorithm | Completeness says | Specification |
 | --- | --- | --- | --- |
